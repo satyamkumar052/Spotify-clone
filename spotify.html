@@ -26,8 +26,8 @@
   <body>
     <div class="main">
       <!-- sidebar -->
-      <div class="sidebar" aria-label="Main Navigation">
-        <div class="nav">
+      <div class="sidebar">
+        <nav class="nav" aria-label="Main navigation">
           <div class="nav-option" style="opacity: 1">
             <i class="fa-solid fa-house"></i>
             <a href="#">Home</a>
@@ -36,11 +36,11 @@
             <i class="fa-solid fa-magnifying-glass"></i>
             <a href="#">Search</a>
           </div>
-        </div>
+        </nav>
         <div class="library">
           <div class="option">
             <div class="lib-option nav-option">
-              <img src="./assets/library_icon.png" alt="library_icon" />
+              <img src="./assets/library_icon.png" alt="" />
               <a href="#">Your Library</a>
             </div>
             <div class="icon">
@@ -62,15 +62,15 @@
           </div>
         </div>
       </div>
-      <div class="main-content">
+      <main class="main-content">
         <!-- top navbar -->
         <div class="sticky-nav">
           <div class="sticky-nav-icon">
-            <img src="./assets/backward_icon.png" alt="backward_icon" />
+            <img src="./assets/backward_icon.png" alt="Back" />
             <img
               src="./assets/forward_icon.png"
               class="hide"
-              alt="forward_icon"
+              alt="Forward"
             />
           </div>
           <div class="sticky-nav-option">
@@ -85,7 +85,7 @@
         <h2>Recently Played</h2>
         <div class="cards-container">
           <div class="card">
-            <img src="./assets/card1img.jpeg" class="card-img" />
+            <img src="./assets/card1img.jpeg" class="card-img" alt="" />
             <p class="card-title">Top 50 - Global</p>
             <p class="card-info">Your daily update of the most played...</p>
           </div>
@@ -93,27 +93,27 @@
         <h2>Featured Charts</h2>
         <div class="cards-container">
           <div class="card">
-            <img src="./assets/card11.png" class="card-img" />
+            <img src="./assets/card11.png" class="card-img" alt="" />
             <p class="card-title">Top Songs - Global</p>
             <p class="card-info">Your weekly update of the most played...</p>
           </div>
           <div class="card">
-            <img src="./assets/card1img.jpeg" class="card-img" />
+            <img src="./assets/card1img.jpeg" class="card-img" alt="" />
             <p class="card-title">Top 50 - Global</p>
             <p class="card-info">Your daily update of the most played...</p>
           </div>
           <div class="card">
-            <img src="./assets/card13.png" class="card-img" />
+            <img src="./assets/card13.png" class="card-img" alt="" />
             <p class="card-title">Viral 50 - Global</p>
             <p class="card-info">Your daily update of the most played...</p>
           </div>
           <div class="card">
-            <img src="./assets/card14.png" class="card-img" />
+            <img src="./assets/card14.png" class="card-img" alt="" />
             <p class="card-title">Top Songs - India</p>
             <p class="card-info">Your weekly update of the most played...</p>
           </div>
           <div class="card">
-            <img src="./assets/card15.png" class="card-img" />
+            <img src="./assets/card15.png" class="card-img" alt="" />
             <p class="card-title">Top 50 - India</p>
             <p class="card-info">Your daily update of the most played...</p>
           </div>
@@ -121,17 +121,17 @@
         <h2>Shows to try</h2>
         <div class="cards-container">
           <div class="card">
-            <img src="./assets/card8.png" class="card-img" />
+            <img src="./assets/card8.png" class="card-img" alt="" />
             <p class="card-title">Rotten Mango</p>
             <p class="card-info">Stephanie Soo</p>
           </div>
           <div class="card">
-            <img src="./assets/card9.png" class="card-img" />
+            <img src="./assets/card9.png" class="card-img" alt="" />
             <p class="card-title">ShxtsNGigs</p>
             <p class="card-info">shxtsngigs</p>
           </div>
           <div class="card">
-            <img src="./assets/card10.png" class="card-img" />
+            <img src="./assets/card10.png" class="card-img" alt="" />
             <p class="card-title">Mahabharat</p>
             <p class="card-info">Fever Fm - HT Smartcast</p>
           </div>
@@ -139,13 +139,13 @@
         <div class="footer">
           <div class="line"></div>
         </div>
-      </div>
+      </main>
 
       <div class="music-player">
 
         <!-- song player -->
         <div class="album">
-            <img id="album-img" src="./assets/card2img.jpeg">
+            <img id="album-img" alt="" src="./assets/card2img.jpeg">
             <div class="album-control">
                 <h5 class="album-control-heading">Daylight</h5>
                 <p style="font-weight: 400; font-size: small;" class="album-control-heading">Satyam Kumar</p>
@@ -157,15 +157,15 @@
 
         <div class="player">
           <div class="player-controls">
-            <img src="./assets/player_icon1.png" class="player-control-icon" />
-            <img src="./assets/player_icon2.png" class="player-control-icon" />
+            <img src="./assets/player_icon1.png" alt="Shuffle" class="player-control-icon" />
+            <img src="./assets/player_icon2.png" alt="Previous" class="player-control-icon" />
             <img
-              src="./assets/player_icon3.png"
+              src="./assets/player_icon3.png" alt="Play"
               class="player-control-icon"
               style="opacity: 1; height: 2rem"
             />
-            <img src="./assets/player_icon4.png" class="player-control-icon" />
-            <img src="./assets/player_icon5.png" class="player-control-icon" />
+            <img src="./assets/player_icon4.png" alt="Next" class="player-control-icon" />
+            <img src="./assets/player_icon5.png" alt="Repeat" class="player-control-icon" />
           </div>
           <div class="playback-bar">
             <span class="current-time">00:00</span>
@@ -174,6 +174,7 @@
               min="0"
               max="100"
               class="progress-bar"
+              aria-label="Track position"
               step="1"
             />
             <span class="total-time">3:34</span>
@@ -188,7 +189,7 @@
             <i class="material-icons controls-icon">queue</i>
             <i class="fa-solid fa-link controls-icon"></i>
             <i class="fa-solid fa-volume-low controls-icon"></i>
-            <input type="range" min="0" max="100" step="1" class="controls-icon volume-bar">
+            <input type="range" min="0" max="100" step="1" class="controls-icon volume-bar" aria-label="Volume">
         </div>
 
 
