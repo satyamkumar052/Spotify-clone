@@ -274,20 +274,15 @@ button:hover {
     
 }
 
-.volume-bar::-webkit-slider-runnable-track {
-    appearance: none;
-    background-color: white;
-    border-radius: 100px;
-    height: 0.4rem;
+.volume-bar {
+    min-width: 0;
+    accent-color: #1ed760;
+    cursor: pointer;
 }
 
-.volume-bar::-webkit-slider-thumb {
-    appearance: none;
-    display: none;
-    height: 0.5rem;
-    width: 0.5rem;
-    border-radius: 50%;
-    top: -10px;
+.progress-bar:focus-visible, .volume-bar:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
 }
 
 .player-control-icon {
@@ -321,7 +316,7 @@ button:hover {
 }
 
 .progress-bar::-webkit-slider-runnable-track {
-    background-color: #ddd;
+    background: linear-gradient(to right, #1ed760 var(--played, 0%), #ddd var(--played, 0%));
     border-radius: 100px;
     height: 0.2rem;
 }
@@ -334,4 +329,17 @@ button:hover {
     border-radius: 50%;
     margin-top: -6px;
 
+}
+
+.progress-bar::-moz-range-progress {
+    background: #1ed760;
+}
+
+.progress-bar::-moz-range-track {
+    background: #ddd;
+}
+
+.progress-bar::-moz-range-thumb {
+    background: #1ed760;
+    border: 0;
 }
