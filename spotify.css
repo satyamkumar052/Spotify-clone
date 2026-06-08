@@ -8,11 +8,16 @@ body {
 }
 .main {
     display: flex;
+    box-sizing: border-box;
     height: 100vh;
-    padding: 0.5rem;
+    height: 100dvh;
+    --player-height: 70px;
+    padding: 0.5rem 0.5rem var(--player-height);
 }
 
 .sidebar{
+    display: flex;
+    flex-direction: column;
     background-color: #000;
     width: 350px;
     border-radius: 1rem;
@@ -22,6 +27,7 @@ body {
 .main-content {
     background-color: #121212;
     flex: 1;
+    min-width: 0;
     border-radius: 1rem;
     overflow: auto;
     padding: 0 1.5rem;
@@ -31,8 +37,9 @@ body {
     background-color: #000;
     position: fixed;
     bottom: 0;
+    left: 0;
     width: 100%;
-    height: 70px;
+    height: var(--player-height);
 }
 
 a {
@@ -72,7 +79,8 @@ a {
 .library {
     background-color: #121212;
     border-radius: 1rem;
-    height: 100%;
+    flex: 1;
+    overflow-y: auto;
     margin-top: 0.5rem;
     padding: 0.5rem 0.75rem; 
 
@@ -224,23 +232,13 @@ button:hover {
 .album {
     width: 25%;
     display: flex;
-    margin: 1.75rem;
-    flex-direction: row; 
+    align-items: center;
+    box-sizing: border-box;
+    padding-left: 1rem;
 }
 
 .album .album-control {
-    margin-left: 0.5rem;
-    height: 1rem;
-    width: 1rem;
-    padding: 0;
-}
-
-.album-control-icon {
-    position: relative;
-    top: 1rem;
-    margin-left: 5rem;
-    height: 1rem;
-    opacity: 0.7;
+    min-width: 0;
 }
 
 #album-img {
@@ -250,11 +248,14 @@ button:hover {
 }
 
 .album-icon {
-    margin: 1rem 0.25rem 0 1rem;
+    margin-right: 1rem;
 }
 
 .album-control-heading {
-    margin: 0 1rem 0.5rem 1rem;
+    margin: 0.25rem 1rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 
@@ -329,6 +330,83 @@ button:hover {
     border-radius: 50%;
     margin-top: -6px;
 
+}
+
+@media (max-width: 1200px) {
+    .controls-icon:not(.volume-bar):not(.fa-volume-low) {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    .main {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .sidebar {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    .nav {
+        height: auto;
+        flex-direction: row;
+        padding: 0;
+    }
+
+    .library, .controls, .album-icon {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0 0.75rem;
+    }
+
+    .cards-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+        gap: 0.75rem;
+    }
+
+    .card {
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0.625rem;
+        overflow-wrap: anywhere;
+    }
+
+    .footer {
+        height: 5rem;
+    }
+
+    .album {
+        width: 40%;
+        padding-left: 0.5rem;
+    }
+
+    .album-control-heading {
+        margin: 0.25rem 0.5rem;
+    }
+
+    .player {
+        width: 60%;
+        font-size: 0.75rem;
+    }
+
+    .player-controls {
+        gap: 3vw;
+    }
+
+    .player-control-icon {
+        margin-right: 0;
+    }
+
+    .progress-bar {
+        min-width: 0;
+        margin: 0 0.5rem;
+    }
 }
 
 .progress-bar::-moz-range-progress {
