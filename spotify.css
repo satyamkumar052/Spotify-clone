@@ -421,3 +421,14 @@ button:hover {
     background: #1ed760;
     border: 0;
 }
+
+.browse-shows {
+    display: inline-block;
+    box-sizing: border-box;
+    font-size: 0.825rem;
+    color: #121212;
+}
+
+#shows {
+    scroll-margin-top: 5rem;
+}
