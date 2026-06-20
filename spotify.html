@@ -30,11 +30,11 @@
         <nav class="nav" aria-label="Main navigation">
           <div class="nav-option" style="opacity: 1">
             <i class="fa-solid fa-house"></i>
-            <a href="#">Home</a>
+            <a href="#home" id="home-link">Home</a>
           </div>
           <div class="nav-option">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <a href="#">Search</a>
+            <a href="#search" id="search-link">Search</a>
           </div>
         </nav>
         <div class="library">
@@ -62,7 +62,7 @@
           </div>
         </div>
       </div>
-      <main class="main-content">
+      <main class="main-content" id="home">
         <!-- top navbar -->
         <div class="sticky-nav">
           <div class="sticky-nav-icon">
@@ -81,7 +81,11 @@
             <i class="fa-regular fa-user nav-item"></i>
           </div>
         </div>
-        <!-- main content -->
+        <div class="search-panel" hidden>
+          <input id="search" type="search" aria-label="Find charts and shows"
+                 placeholder="Find charts and shows" />
+          <p id="search-status" role="status"></p>
+        </div>
         <h2>Recently Played</h2>
         <div class="cards-container">
           <div class="card">
@@ -198,5 +202,6 @@
       </div>
     </div>
     <script src="player.js"></script>
+    <script src="search.js"></script>
   </body>
 </html>

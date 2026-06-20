@@ -432,3 +432,32 @@ button:hover {
 #shows {
     scroll-margin-top: 5rem;
 }
+
+.cards-container[hidden] {
+    display: none;
+}
+
+#search {
+    width: min(100%, 28rem);
+    box-sizing: border-box;
+    padding: 0.8rem 1.1rem;
+    font: inherit;
+    background: #282828;
+    border: 1px solid #777;
+    border-radius: 2rem;
+    color: white;
+}
+
+#search::placeholder {
+    color: #ccc;
+}
+
+#search:focus-visible {
+    outline: 2px solid #1ed760;
+    outline-offset: 2px;
+}
+
+#search-status {
+    font-size: 0.875rem;
+    color: #ccc;
+}
