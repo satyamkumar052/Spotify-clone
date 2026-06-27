@@ -6,13 +6,14 @@ const groups = document.querySelectorAll(".cards-container");
 
 function filterCards() {
     const query = searchField.value.trim().toLowerCase();
+    const words = query.split(/\s+/);
     let total = 0;
 
     for (const group of groups) {
         let matches = 0;
         for (const card of group.querySelectorAll(".card")) {
             const text = card.textContent.toLowerCase().replace(/\s+/g, " ");
-            card.hidden = !text.includes(query);
+            card.hidden = !words.every(word => text.includes(word));
             if (!card.hidden) matches++;
         }
         group.hidden = matches === 0;
@@ -33,11 +34,18 @@ function showHome() {
     document.querySelector("#home-link").focus();
 }
 
-document.querySelector("#search-link").addEventListener("click", (event) => {
+function openSearch(event) {
     event.preventDefault();
     panel.hidden = false;
     content.scrollTop = 0;
     searchField.focus();
+}
+
+document.querySelector("#search-link").addEventListener("click", openSearch);
+document.addEventListener("keydown", (event) => {
+    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target.matches("input, textarea, select") || event.target.isContentEditable) return;
+    openSearch(event);
 });
 
 document.querySelector("#home-link").addEventListener("click", (event) => {
